@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111318">
+    <meta name="description" content="Ton profil et ta collection personnelle WMI TCG.">
+    <title>Mon profil — WMI TCG</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="site-logo">
+            WMI <span>TCG</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Catalogue</a>
+            <a href="profil.html" class="active">Mon profil</a>
+            <a href="compte.html">Mon compte</a>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+
+        <section class="profile-heading">
+            <p class="eyebrow">ESPACE PERSONNEL</p>
+            <h1>Mon profil</h1>
+            <p>
+                Retrouve tes informations et ta collection WMI TCG.
+            </p>
+        </section>
+
+        <section id="profile-login-message" hidden>
+            <h2>Connexion nécessaire</h2>
+            <p>Connecte-toi pour consulter ton profil.</p>
+            <a href="compte.html">Se connecter / créer un compte</a>
+        </section>
+
+        <div id="profile-content" hidden>
+
+            <section class="profile-panel">
+                <p class="eyebrow">MON COMPTE</p>
+
+                <h2 id="profile-username">Membre WMI TCG</h2>
+
+                <p>
+                    Adresse e-mail :
+                    <span id="profile-email"></span>
+                </p>
+
+                <p>
+                    Membre depuis le :
+                    <span id="profile-created-at">—</span>
+                </p>
+
+                <form id="profile-form">
+                    <label for="profile-username-input">
+                        Modifier mon pseudo
+                    </label>
+
+                    <input
+                        id="profile-username-input"
+                        type="text"
+                        minlength="3"
+                        maxlength="24"
+                        required
+                        placeholder="Ton pseudo"
+                    >
+
+                    <button type="submit">
+                        Enregistrer mon pseudo
+                    </button>
+
+                    <p id="profile-message" role="status"></p>
+                </form>
+            </section>
+
+            <section class="profile-panel">
+                <p class="eyebrow">MES STATISTIQUES</p>
+                <h2>Ma collection</h2>
+
+                <p>
+                    Cartes différentes possédées :
+                    <strong id="profile-card-count">0</strong>
+                </p>
+
+                <div
+                    id="profile-collection-list"
+                    class="profile-collection-list"
+                >
+                    <p>Chargement de ta collection...</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="cards-data.js"></script>
+    <script src="profil.js"></script>
+
+    <script src="admin-nav.js" defer></script>
+</body>
+</html>

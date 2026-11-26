@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111318">
+    <meta name="description" content="WMI TCG — une collection de cartes fictives inspirées de notre univers de formation.">
+    <title>WMI TCG — Collectionne l'univers WMI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="#" aria-label="WMI TCG, accueil">
+            <span class="logo-symbol">W</span>
+            <span>WMI <span class="logo-accent">TCG</span></span>
+        </a>
+
+        <nav aria-label="Navigation principale">
+            <a href="#accueil">Accueil</a>
+            <a href="#cartes">Les cartes</a>
+            <a href="#concept">Le concept</a>
+            <a href="profil.html">Mon profil</a>
+            <a href="compte.html">Mon compte</a>
+        </nav>
+
+        <a class="nav-button" href="#cartes">Explorer la collection ↗</a>
+    </header>
+
+<main>
+        <section class="hero" id="accueil">
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="status-dot"></span>
+                    LA COLLECTION WMI EST OUVERTE
+                </span>
+
+                <h1>Collecte<br>toutes les <span>cartes.</span></h1>
+
+                <p class="hero-description">
+                    Découvre WMI TCG : une collection de carte basé sur la formation WMI 2025-2027
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#cartes">
+                        Découvrir les cartes <span>→</span>
+                    </a>
+                    <a class="button button-secondary" href="#concept">
+                        Notre concept
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span> Des personnages fictifs. Un univers commun.
+                </div>
+            </div>
+
+            <div class="hero-art" aria-label="Aperçu de cartes à collectionner">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <div class="art-glow"></div>
+
+                <article class="preview-card preview-card-back">
+                    <div class="preview-inner">
+                        <span class="preview-rarity">ÉPIQUE</span>
+                        <div class="preview-symbol">✧</div>
+                        <strong>La Relectrice Zen</strong>
+                        <span class="preview-id">WMI-008</span>
+                    </div>
+                </article>
+
+                <article class="preview-card preview-card-front">
+                    <div class="preview-inner">
+                        <span class="preview-rarity legendary">LÉGENDAIRE</span>
+                        <div class="preview-illustration">✦</div>
+                        <strong>L'Assistant IA</strong>
+                        <span class="preview-id">WMI-010</span>
+                        <p>Une idée inattendue peut tout changer.</p>
+                    </div>
+                </article>
+
+                <div class="floating-label label-top">01 / COLLECTION</div>
+                <div class="floating-label label-bottom">UNIVERS ORIGINAL · WMI</div>
+            </div>
+        </section>
+<section class="collection section" id="cartes">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">LE DÉBUT DE L'AVENTURE</span>
+            <h2>Les premières <span>légendes.</span></h2>
+            <p>Recherche, explore et découvre les personnages de la collection.</p>
+        </div>
+        <span class="collection-count">COLLECTION · MODÈLES ET VERSIONS</span>
+    </div>
+
+    <div class="catalogue-controls">
+        <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input
+                type="search"
+                id="search-cards"
+                placeholder="Rechercher une carte..."
+                aria-label="Rechercher une carte"
+            >
+        </label>
+
+        <label class="filter-box">
+            <span class="sr-only">Filtrer par rareté</span>
+            <select id="filter-rarity">
+                <option value="">Toutes les raretés</option>
+                <option value="Commune">Commune</option>
+                <option value="Peu commune">Peu commune</option>
+                <option value="Rare">Rare</option>
+                <option value="Épique">Épique</option>
+                <option value="Légendaire">Légendaire</option>
+            </select>
+            
+<select id="filter-collection" aria-label="Filtrer par collection">
+    <option value="all">Toutes les cartes</option>
+    <option value="owned">Ma collection</option>
+</select>
+
+        </label>
+
+        <button class="reset-button" id="reset-filters" type="button">
+            Réinitialiser
+        </button>
+    </div>
+
+    <p class="results-label" id="results-count" aria-live="polite">12 cartes</p>
+
+    <div class="card-grid" id="catalogue-grid"></div>
+    
+<dialog class="card-dialog" id="card-dialog" aria-labelledby="detail-name">
+    <div class="dialog-header">
+        <span class="eyebrow">FICHE DE COLLECTION</span>
+        <button class="dialog-close" id="close-dialog" type="button"
+                aria-label="Fermer la fiche">✕</button>
+    </div>
+
+    <div class="detail-art card-art" id="detail-art">
+        <span class="card-number" id="detail-id"></span>
+        <span class="card-icon" id="detail-symbol" aria-hidden="true"></span>
+        <span class="rarity-tag" id="detail-rarity"></span>
+    </div>
+
+    <div class="detail-content">
+    <span class="card-category" id="detail-category"></span>
+    <h2 id="detail-name"></h2>
+    <label class="detail-version-label" for="detail-version-select">Version de la carte</label>
+    <select id="detail-version-select" aria-label="Choisir la rareté de la carte"></select>
+    <p id="detail-description"></p>
+
+    <button class="collection-button" id="collection-button" type="button">
+        + Ajouter à ma collection
+    </button>
+
+    <p class="collection-message" id="collection-message" aria-live="polite"></p>
+    </div>
+</dialog>
+
+
+    <p class="prototype-note">
+        ✦ Prototype en cours — illustrations provisoires.
+    </p>
+</section>
+
+
+        <section class="concept section" id="concept">
+            <span class="eyebrow">UN UNIVERS À CONSTRUIRE ENSEMBLE</span>
+            <h2>Plus qu'une carte.<br><span>Un morceau de notre histoire.</span></h2>
+            <p>
+                WMI TCG est un projet communautaire imaginé autour de personnages
+                fictifs, de nos apprentissages et de notre humour collectif.
+                Chaque carte possède son identité, sa rareté et son numéro.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="logo" href="#accueil">
+            <span class="logo-symbol">W</span>
+            <span>WMI <span class="logo-accent">TCG</span></span>
+        </a>
+        <p>Un univers original, une collection commune.</p>
+        <span class="footer-edition">ÉDITION 001 · PROTOTYPE</span>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="cards-data.js"></script>
+    <script src="script.js" defer></script>
+    <script src="admin-nav.js" defer></script>
+</body>
+</html>
