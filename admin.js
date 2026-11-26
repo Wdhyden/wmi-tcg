@@ -207,7 +207,35 @@ async function loadAdminCards() {
     const actionCell = document.createElement('td');
     const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'admin-card-edit'; edit.textContent = 'Gérer';
     edit.addEventListener('click', () => { modelSelect.value = model.id; loadModelIntoForm(model.id); cardForm.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    actionCell.append(edit); row.append(actionCell); cardsBody.append(row);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'admin-card-delete';
+    remove.textContent = 'Supprimer';
+    remove.setAttribute('aria-label', `Supprimer le modèle ${model.name}`);
+    remove.addEventListener('click', async () => {
+      const modelVersions = adminVersions.filter(v => v.card_id === model.id);
+      const confirmText = `Supprimer « ${model.name} » (${model.id}) et ses ${modelVersions.length} version(s) ? Cette action est définitive et peut retirer ces versions des collections des joueurs.`;
+      if (!window.confirm(confirmText)) return;
+      remove.disabled = true;
+      edit.disabled = true;
+      setCardMessage(`Suppression du modèle ${model.id}…`);
+      try {
+        // Supprimer les versions d'abord, puis le modèle parent.
+        const { error: versionsDeleteError } = await supabaseClient.from('card_versions').delete().eq('card_id', model.id);
+        if (versionsDeleteError) throw versionsDeleteError;
+        const { error: modelDeleteError } = await supabaseClient.from('cards').delete().eq('id', model.id);
+        if (modelDeleteError) throw modelDeleteError;
+        if (modelSelect.value === model.id) resetCardForm();
+        setCardMessage(`Le modèle ${model.id} et ses versions ont été supprimés.`);
+        await loadAdminCards();
+      } catch (error) {
+        console.error('Suppression du modèle impossible :', error.message);
+        setCardMessage(`Suppression impossible : ${error.message}. Vérifie les politiques RLS et les relations de la base.`, true);
+        remove.disabled = false;
+        edit.disabled = false;
+      }
+    });
+    actionCell.append(edit, remove); row.append(actionCell); cardsBody.append(row);
   });
 }
 
