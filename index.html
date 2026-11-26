@@ -60,62 +60,20 @@
                 </div>
             </div>
 
-            <div id="booster-reveal" class="booster-reveal" hidden>
+            <dialog id="booster-reveal" class="card-dialog booster-dialog" aria-labelledby="booster-reveal-title">
                 <div class="booster-reveal-heading">
                     <div><p class="eyebrow">NOUVELLES CARTES</p><h3 id="booster-reveal-title">Ton booster est prêt</h3></div>
-                    <span id="booster-reveal-progress">0 / 3 révélées</span>
+                    <span id="booster-reveal-progress">0 / 3 révélées</span><button class="dialog-close" id="close-booster-dialog" type="button" aria-label="Fermer l’ouverture du booster">✕</button>
                 </div>
                 <div id="booster-card-grid" class="booster-card-grid"></div>
                 <div class="booster-reveal-actions">
-                    <button id="reveal-next-button" class="button button-primary" type="button">Révéler la première carte</button>
-                    <button id="booster-again-button" class="button button-secondary" type="button" hidden>Ouvrir un autre booster</button>
+                    <button id="booster-again-button" class="button button-primary" type="button" hidden>Ouvrir un nouveau booster</button>
                 </div>
-                <p class="booster-note">Les cartes tirées sont déjà enregistrées dans ta collection. Tu peux révéler les cartes une par une.</p>
-            </div>
+                <p class="booster-note">Clique sur la carte pour la révéler, puis clique dessus pour découvrir la suivante.</p>
+            </dialog>
         </section>
 
-        <section class="boosters-section section" id="boosters">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">OUVERTURE GRATUITE</span>
-                    <h2>Ouvre un <span>booster.</span></h2>
-                    <p>Chaque paquet contient 3 versions de cartes. Les raretés élevées sont plus difficiles à obtenir.</p>
-                </div>
-                <span class="collection-count">RÉSERVE · 20 BOOSTERS MAX.</span>
-            </div>
-
-            <div class="booster-panel">
-                <div class="booster-pack-art" aria-hidden="true">
-                    <div class="booster-pack-shine"></div>
-                    <span class="booster-pack-brand">WMI <b>TCG</b></span>
-                    <span class="booster-pack-symbol">✦</span>
-                    <span class="booster-pack-caption">COLLECTOR PACK</span>
-                    <span id="booster-pack-timer" class="booster-pack-timer" aria-live="off">02:00</span>
-                </div>
-                <div class="booster-panel-content">
-                    <p class="eyebrow">TON STOCK PERSONNEL</p>
-                    <div class="booster-stock-line"><strong id="booster-stock">— / 20</strong><span id="booster-stock-label">Chargement du stock…</span></div>
-                    <div class="booster-stock-track" aria-label="Réserve de boosters"><span id="booster-stock-fill"></span></div>
-                    <p id="booster-timer" class="booster-timer" aria-live="polite">Chargement du prochain booster…</p>
-                    <p class="booster-note">Tu récupères 1 booster toutes les 2 minutes, jusqu’à une réserve maximale de 20. Les cartes sont ajoutées à ta collection dès l’ouverture.</p>
-                    <button id="open-booster-button" class="button button-primary booster-open-button" type="button">Ouvrir un booster · 3 cartes</button>
-                    <p id="booster-message" class="booster-message" role="status" aria-live="polite"></p>
-                </div>
-            </div>
-
-            <div id="booster-reveal" class="booster-reveal" hidden>
-                <div class="booster-reveal-heading">
-                    <div><p class="eyebrow">NOUVELLES CARTES</p><h3 id="booster-reveal-title">Ton booster est prêt</h3></div>
-                    <span id="booster-reveal-progress">0 / 3 révélées</span>
-                </div>
-                <div id="booster-card-grid" class="booster-card-grid"></div>
-                <div class="booster-reveal-actions">
-                    <button id="reveal-next-button" class="button button-primary" type="button">Révéler la première carte</button>
-                    <button id="booster-again-button" class="button button-secondary" type="button" hidden>Ouvrir un autre booster</button>
-                </div>
-                <p class="booster-note">Les cartes tirées sont déjà enregistrées dans ta collection. Tu peux révéler les cartes une par une.</p>
-            </div>
-        </section>
+        
 
 <section class="collection section" id="cartes">
     <div class="section-heading">

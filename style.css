@@ -1641,3 +1641,61 @@ h1 span, h2 span {
 .admin-booster-actions select { min-width:120px; padding:10px 12px; border:1px solid rgba(196,203,213,.25); border-radius:8px; background:#20232d; color:inherit; }
 .admin-booster-note { grid-column:1/-1; margin:0; }
 @media(max-width:650px) { .admin-booster-tools { grid-template-columns:1fr; } .admin-booster-actions .button { flex:1; } }
+
+/* Ouverture séquentielle : une seule carte visible à la fois */
+#booster-card-grid { display:flex; justify-content:center; }
+#booster-card-grid .booster-result-card { width:min(100%, 340px); cursor:pointer; }
+#booster-card-grid .booster-result-card.is-hidden-card { cursor:pointer; }
+.booster-card-click-hint { margin:12px 0 0; text-align:center; font-size:.9rem; opacity:.8; }
+.is-clickable-reveal { animation: booster-card-reveal .35s ease both; }
+@keyframes booster-card-reveal { from { opacity:.55; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+/* Ajustements de l'ouverture de booster */
+.booster-panel {
+    max-width: 920px;
+    margin-inline: auto;
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 36px);
+}
+.booster-pack-art { width: min(100%, 220px); }
+.booster-open-button { display:flex; justify-content:center; margin-inline:auto; }
+.booster-dialog {
+    width: min(560px, calc(100% - 28px));
+    max-height: min(90vh, 780px);
+    padding: clamp(16px, 3vw, 24px);
+    overflow-y: auto;
+}
+.booster-dialog .booster-reveal-heading {
+    align-items: center;
+    margin-bottom: 16px;
+}
+.booster-dialog .booster-reveal-heading > div { flex:1; min-width:0; }
+.booster-dialog .booster-reveal-heading > span { white-space:nowrap; }
+.booster-dialog .booster-card-grid {
+    display:flex;
+    justify-content:center;
+    gap:0;
+    min-height:0;
+}
+.booster-dialog .booster-result-card {
+    width:min(100%, 310px);
+    cursor:pointer;
+}
+.booster-dialog .booster-result-card.is-hidden-card {
+    min-height: 390px;
+}
+.booster-dialog .booster-card-back { min-height:390px; }
+.booster-dialog .booster-result-art { aspect-ratio: 5 / 5.6; }
+.booster-dialog .booster-result-copy { padding:14px; }
+.booster-dialog .booster-result-copy h4 { font-size:17px; }
+.booster-dialog .booster-result-copy p { font-size:12px; }
+.booster-reveal-actions { justify-content:center; }
+.booster-reveal-actions .button { min-width:220px; max-width:100%; margin-inline:auto; }
+.booster-dialog .booster-note { text-align:center; margin-bottom:0; }
+.booster-card-click-hint { margin:12px 0 0; text-align:center; font-size:.9rem; opacity:.8; }
+@media (max-width:650px) {
+    .booster-panel { grid-template-columns:1fr; gap:20px; }
+    .booster-pack-art { width:150px; justify-self:center; }
+    .booster-dialog .booster-result-card.is-hidden-card,
+    .booster-dialog .booster-card-back { min-height:300px; }
+}

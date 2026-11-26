@@ -10,7 +10,7 @@
   const message = document.querySelector("#booster-message");
   const revealPanel = document.querySelector("#booster-reveal");
   const resultGrid = document.querySelector("#booster-card-grid");
-  const revealNextButton = document.querySelector("#reveal-next-button");
+  const closeDialogButton = document.querySelector("#close-booster-dialog");
   const againButton = document.querySelector("#booster-again-button");
   const progressLabel = document.querySelector("#booster-reveal-progress");
   const revealTitle = document.querySelector("#booster-reveal-title");
@@ -54,9 +54,10 @@
         packTimerLabel.classList.remove("is-full");
       }
     }
-    openButton.disabled = opening || boosterCount < 1 || (currentPack.length > 0 && revealedCount < currentPack.length);
-    openButton.textContent = opening ? "Ouverture en cours…" : boosterCount < 1 ? "Réserve vide" :
-      (currentPack.length > 0 && revealedCount < currentPack.length) ? "Révèle d’abord tes 3 cartes" : "Ouvrir un booster · 3 cartes";
+    const unfinishedPack = currentPack.length > 0 && revealedCount < currentPack.length;
+    openButton.disabled = opening || (boosterCount < 1 && !unfinishedPack);
+    openButton.textContent = opening ? "Ouverture en cours…" : unfinishedPack ? "Reprendre le booster" :
+      boosterCount < 1 ? "Réserve vide" : "Ouvrir un booster · 3 cartes";
   }
 
   function formatTime(seconds) {
@@ -112,16 +113,12 @@
 
   function renderPackBacks() {
     resultGrid.replaceChildren();
-    currentPack.forEach((_, index) => resultGrid.append(createHiddenCard(index)));
-    revealPanel.hidden = false;
+    if (currentPack.length > 0) resultGrid.append(createHiddenCard(0));
     revealedCount = 0;
     progressLabel.textContent = `0 / ${currentPack.length} révélées`;
-    revealTitle.textContent = "Ton booster est prêt";
-    revealNextButton.hidden = currentPack.length === 0;
+    revealTitle.textContent = "Clique sur la carte pour la révéler";
     againButton.hidden = true;
-    revealNextButton.disabled = false;
-    revealNextButton.textContent = "Révéler la première carte";
-    revealPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!revealPanel.open) revealPanel.showModal();
   }
 
   function rarityCss(rarity) {
@@ -131,8 +128,13 @@
   function revealOneCard() {
     if (revealedCount >= currentPack.length) return;
     const card = currentPack[revealedCount];
-    const article = resultGrid.querySelector(`[data-index="${revealedCount}"]`);
-    article.className = `booster-result-card rarity-${rarityCss(card.rarity)}`;
+    let article = resultGrid.querySelector(".booster-result-card");
+    if (!article) {
+      article = createHiddenCard(revealedCount);
+      resultGrid.replaceChildren(article);
+    }
+    article.dataset.index = String(revealedCount);
+    article.className = `booster-result-card rarity-${rarityCss(card.rarity)} is-clickable-reveal`;
     article.replaceChildren();
 
     const art = document.createElement("div");
@@ -164,23 +166,33 @@
     const description = document.createElement("p");
     description.textContent = card.description || "Une nouvelle version rejoint ta collection.";
     copy.append(rarity, title, description);
-    article.append(art, copy);
 
+    const instruction = document.createElement("p");
+    instruction.className = "booster-card-click-hint";
+    instruction.textContent = revealedCount + 1 < currentPack.length
+      ? "Clique sur cette carte pour découvrir la suivante"
+      : "Dernière carte du booster";
+
+    article.append(art, copy, instruction);
     revealedCount += 1;
     progressLabel.textContent = `${revealedCount} / ${currentPack.length} révélées`;
-    revealTitle.textContent = revealedCount === currentPack.length ? "Booster terminé !" : "Une nouvelle carte apparaît…";
+    revealTitle.textContent = revealedCount === currentPack.length ? "Booster terminé !" : `Carte ${revealedCount} sur ${currentPack.length}`;
     if (revealedCount >= currentPack.length) {
-      revealNextButton.hidden = true;
       againButton.hidden = false;
       setMessage("Les 3 cartes ont été ajoutées à ta collection !");
     } else {
-      revealNextButton.textContent = `Révéler la carte ${revealedCount + 1}`;
+      setMessage("Carte révélée ! Clique dessus pour passer à la suivante.");
     }
     updateStock();
   }
 
   async function openBooster() {
-    if (opening || boosterCount < 1) return;
+    if (opening) return;
+    if (currentPack.length > 0 && revealedCount < currentPack.length) {
+      if (!revealPanel.open) revealPanel.showModal();
+      return;
+    }
+    if (boosterCount < 1) return;
     const { data: userData, error: userError } = await supabaseClient.auth.getUser();
     if (userError || !userData?.user) {
       setMessage("Connecte-toi à ton compte pour ouvrir un booster.", true);
@@ -211,9 +223,14 @@
   }
 
   openButton.addEventListener("click", openBooster);
-  revealNextButton.addEventListener("click", revealOneCard);
+  resultGrid.addEventListener("click", event => {
+    const card = event.target.closest(".booster-result-card");
+    if (!card || revealedCount >= currentPack.length) return;
+    revealOneCard();
+  });
+  closeDialogButton.addEventListener("click", () => revealPanel.close());
   againButton.addEventListener("click", async () => {
-    revealPanel.hidden = true;
+    revealPanel.close();
     currentPack = [];
     revealedCount = 0;
     setMessage("");
