@@ -16,6 +16,85 @@ const cardImagePreview = document.querySelector('#card-image-preview');
 const cardImageRemove = document.querySelector('#card-image-remove');
 let currentUserId = null;
 
+const adminBoosterCount = document.querySelector('#admin-booster-count');
+const adminBoosterTimer = document.querySelector('#admin-booster-timer');
+const adminBoosterAmount = document.querySelector('#admin-booster-amount');
+const adminAddBoosters = document.querySelector('#admin-add-boosters');
+const adminRefreshBoosters = document.querySelector('#admin-refresh-boosters');
+const adminBoosterMessage = document.querySelector('#admin-booster-message');
+let adminBoosterSeconds = 0;
+let adminBoosterCountValue = 0;
+
+function formatBoosterTimer(seconds) {
+  const safe = Math.max(0, Math.floor(seconds || 0));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+function setAdminBoosterMessage(text, isError = false) {
+  if (!adminBoosterMessage) return;
+  adminBoosterMessage.textContent = text || '';
+  adminBoosterMessage.classList.toggle('is-error', Boolean(isError));
+}
+function renderAdminBoosterStatus() {
+  if (!adminBoosterCount) return;
+  adminBoosterCount.textContent = `${adminBoosterCountValue} / 20`;
+  if (adminBoosterCountValue >= 20) {
+    adminBoosterTimer.textContent = 'Réserve pleine · recharge en pause';
+  } else {
+    adminBoosterTimer.textContent = `Prochain booster dans ${formatBoosterTimer(adminBoosterSeconds)}`;
+  }
+}
+async function loadAdminBoosterStatus() {
+  if (!adminBoosterCount || typeof supabaseClient === "undefined") return;
+  const { data, error } = await supabaseClient.rpc('get_booster_status');
+  if (error) {
+    setAdminBoosterMessage('Impossible de lire la réserve. Exécute boosters-migration.sql et vérifie les droits admin.', true);
+    console.error('Statut booster admin indisponible :', error.message);
+    return;
+  }
+  adminBoosterCountValue = Number(data?.booster_count ?? 0);
+  adminBoosterSeconds = Number(data?.seconds_until_next ?? 0);
+  renderAdminBoosterStatus();
+}
+if (adminRefreshBoosters) adminRefreshBoosters.addEventListener('click', loadAdminBoosterStatus);
+if (adminAddBoosters) adminAddBoosters.addEventListener('click', async () => {
+  const amount = Number(adminBoosterAmount?.value || 1);
+  adminAddBoosters.disabled = true;
+  if (adminRefreshBoosters) adminRefreshBoosters.disabled = true;
+  setAdminBoosterMessage('Ajout des boosters…');
+  try {
+    const { data, error } = await supabaseClient.rpc('admin_add_own_boosters', { amount_to_add: amount });
+    if (error) throw error;
+    adminBoosterCountValue = Number(data?.booster_count ?? adminBoosterCountValue);
+    adminBoosterSeconds = Number(data?.seconds_until_next ?? 0);
+    renderAdminBoosterStatus();
+    const added = Number(data?.added ?? 0);
+    const remaining = Number(data?.booster_count ?? 0);
+    setAdminBoosterMessage(added > 0
+      ? `${added} booster${added > 1 ? 's ajoutés' : ' ajouté'} à ta réserve. Nouveau stock : ${remaining}/20.`
+      : 'La réserve est déjà pleine : aucun booster ajouté.', added === 0);
+  } catch (error) {
+    console.error('Ajout de boosters admin refusé :', error.message);
+    setAdminBoosterMessage('Ajout impossible : ' + (error.message || 'vérifie la migration SQL.'), true);
+  } finally {
+    adminAddBoosters.disabled = false;
+    if (adminRefreshBoosters) adminRefreshBoosters.disabled = false;
+  }
+});
+window.setInterval(() => {
+  if (adminBoosterCountValue < 20 && adminBoosterSeconds > 0) {
+    adminBoosterSeconds -= 1;
+    if (adminBoosterSeconds <= 0) {
+      adminBoosterSeconds = 120;
+      loadAdminBoosterStatus();
+    }
+    renderAdminBoosterStatus();
+  }
+}, 1000);
+
+
+
 function setAdminMessage(text, isError = false) {
   message.textContent = text;
   message.classList.toggle('is-error', isError);
@@ -107,7 +186,7 @@ async function initAdminPage() {
   }
   deniedPanel.hidden = true;
   adminContent.hidden = false;
-  await Promise.all([loadAdminUsers(), loadAdminCards()]);
+  await Promise.all([loadAdminUsers(), loadAdminCards(), loadAdminBoosterStatus()]);
 }
 function setCardMessage(text, isError = false) {
   cardMessage.textContent = text;

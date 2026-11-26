@@ -50,7 +50,7 @@ function renderCards() {
   });
   countLabel.textContent = `${filteredCards.length} modèle${filteredCards.length > 1 ? "s" : ""}`;
   if (!filteredCards.length) {
-    grid.innerHTML = '<p class="empty-state">Aucune carte trouvée. Essaie une autre recherche ou ajoute des cartes à ta collection.</p>';
+    grid.innerHTML = '<p class="empty-state">Aucune carte trouvée. Essaie une autre recherche ou ouvre un booster pour obtenir des cartes.</p>';
     return;
   }
   grid.innerHTML = filteredCards.map(card => {
@@ -127,8 +127,8 @@ function saveCollection() {
 }
 function updateCollectionButton() {
   if (!selectedVersion) return;
-  const owned = myCollection.includes(selectedVersion.id);
-  collectionButton.textContent = owned ? "✓ Dans ma collection — retirer" : "+ Ajouter cette version à ma collection";
+  collectionButton.disabled = true;
+  collectionButton.textContent = "Obtenue via les boosters uniquement";
 }
 async function getCurrentUser() {
   const { data, error } = await supabaseClient.auth.getUser();
@@ -155,24 +155,12 @@ async function syncCollectionFromCloud() {
   }
   myCollection = allIds; saveCollection(); renderCards(); updateCollectionButton();
 }
-collectionButton.addEventListener("click", async () => {
-  if (!selectedVersion) return;
-  const user = await getCurrentUser();
-  if (!user) { collectionMessage.textContent = "Connecte-toi pour gérer ta collection personnelle."; return; }
-  const id = selectedVersion.id;
-  const owned = myCollection.includes(id);
-  if (owned) myCollection = myCollection.filter(value => value !== id); else myCollection.push(id);
-  const request = owned
-    ? supabaseClient.from("user_card_versions").delete().eq("user_id", user.id).eq("card_version_id", id)
-    : supabaseClient.from("user_card_versions").upsert({ user_id: user.id, card_version_id: id, quantity: 1 }, { onConflict: "user_id,card_version_id" });
-  const { error } = await request;
-  if (error) {
-    myCollection = owned ? [...myCollection, id] : myCollection.filter(value => value !== id);
-    updateCollectionButton(); collectionMessage.textContent = "Impossible de mettre à jour la collection. Vérifie la migration SQL."; console.error(error.message); return;
-  }
-  saveCollection(); updateCollectionButton(); renderCards();
-  collectionMessage.textContent = owned ? "Version retirée de ta collection." : "Version ajoutée à ta collection !";
-});
+// Les cartes s'obtiennent exclusivement via les boosters. Le bouton du détail est désactivé.
+if (collectionButton) {
+  collectionButton.disabled = true;
+  collectionButton.textContent = "Obtenue via les boosters uniquement";
+}
+
 
 async function loadCatalogCards() {
   const [{ data: models, error: modelsError }, { data: versions, error: versionsError }] = await Promise.all([

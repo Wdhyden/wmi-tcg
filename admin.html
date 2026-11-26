@@ -29,6 +29,22 @@
         <article class="admin-stat"><span>Comptes listés</span><strong id="admin-total-users">—</strong></article>
         <article class="admin-stat"><span>Administrateurs</span><strong id="admin-total-admins">—</strong></article>
       </div>
+      <section class="admin-panel admin-booster-panel">
+        <div class="admin-panel-heading"><div><p class="eyebrow">OUTILS DE DÉVELOPPEMENT</p><h2>Réserve de boosters</h2></div><span class="admin-note">Administrateurs uniquement</span></div>
+        <div class="admin-booster-tools">
+          <div>
+            <p class="admin-note">Ajoute des boosters à ta propre réserve pour tester les ouvertures. La limite normale de 20 boosters reste appliquée.</p>
+            <div class="admin-booster-stock"><strong id="admin-booster-count">— / 20</strong><span id="admin-booster-timer" class="admin-note">Chargement du timer…</span></div>
+          </div>
+          <div class="admin-booster-actions">
+            <label class="sr-only" for="admin-booster-amount">Nombre de boosters à ajouter</label>
+            <select id="admin-booster-amount"><option value="1">+1 booster</option><option value="3">+3 boosters</option><option value="5">+5 boosters</option><option value="10">+10 boosters</option><option value="20">+20 boosters</option></select>
+            <button id="admin-add-boosters" class="button button-primary" type="button">Ajouter</button>
+            <button id="admin-refresh-boosters" class="button button-secondary" type="button">Actualiser</button>
+          </div>
+          <p id="admin-booster-message" class="admin-message admin-booster-note" role="status" aria-live="polite"></p>
+        </div>
+      </section>
       <section class="admin-panel">
         <div class="admin-panel-heading"><div><p class="eyebrow">COMMUNAUTÉ</p><h2>Gestion des membres</h2></div><button id="admin-refresh" class="button button-secondary" type="button">Actualiser</button></div>
         <p id="admin-message" class="admin-message" role="status" aria-live="polite"></p>

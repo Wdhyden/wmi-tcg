@@ -1623,3 +1623,21 @@ h1 span, h2 span {
   .booster-result-card { animation:none; }
   .booster-stock-track span { transition:none; }
 }
+
+
+/* Timer visible directement sur le booster */
+.booster-pack-timer {
+    position:absolute; z-index:2; left:50%; bottom:30px; transform:translateX(-50%);
+    display:inline-flex; align-items:center; justify-content:center; min-width:78px;
+    padding:7px 12px; border:1px solid rgba(255,255,255,.32); border-radius:999px;
+    background:rgba(14,12,25,.72); color:#fff; font-variant-numeric:tabular-nums;
+    font-size:13px; font-weight:800; letter-spacing:.08em; backdrop-filter:blur(8px);
+}
+.booster-pack-timer.is-full { color:#d9c6ff; border-color:rgba(217,198,255,.55); }
+.admin-booster-tools { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; }
+.admin-booster-stock { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.admin-booster-stock strong { font-size:30px; font-variant-numeric:tabular-nums; }
+.admin-booster-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.admin-booster-actions select { min-width:120px; padding:10px 12px; border:1px solid rgba(196,203,213,.25); border-radius:8px; background:#20232d; color:inherit; }
+.admin-booster-note { grid-column:1/-1; margin:0; }
+@media(max-width:650px) { .admin-booster-tools { grid-template-columns:1fr; } .admin-booster-actions .button { flex:1; } }

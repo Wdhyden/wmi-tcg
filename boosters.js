@@ -6,6 +6,7 @@
   const stockText = document.querySelector("#booster-stock-label");
   const stockFill = document.querySelector("#booster-stock-fill");
   const timerLabel = document.querySelector("#booster-timer");
+  const packTimerLabel = document.querySelector("#booster-pack-timer");
   const message = document.querySelector("#booster-message");
   const revealPanel = document.querySelector("#booster-reveal");
   const resultGrid = document.querySelector("#booster-card-grid");
@@ -14,7 +15,7 @@
   const progressLabel = document.querySelector("#booster-reveal-progress");
   const revealTitle = document.querySelector("#booster-reveal-title");
 
-  if (!openButton || !window.supabaseClient) return;
+  if (!openButton || typeof supabaseClient === "undefined") return;
 
   let boosterCount = 0;
   let secondsUntilNext = 0;
@@ -36,10 +37,22 @@
     stockFill.style.width = `${Math.max(0, Math.min(100, boosterCount / MAX_BOOSTERS * 100))}%`;
     if (boosterCount >= MAX_BOOSTERS) {
       timerLabel.textContent = "Réserve pleine : utilise un booster pour relancer la recharge.";
+      if (packTimerLabel) {
+        packTimerLabel.textContent = "PLEIN";
+        packTimerLabel.classList.add("is-full");
+      }
     } else if (secondsUntilNext > 0) {
       timerLabel.textContent = `Prochain booster dans ${formatTime(secondsUntilNext)}.`;
+      if (packTimerLabel) {
+        packTimerLabel.textContent = formatClock(secondsUntilNext);
+        packTimerLabel.classList.remove("is-full");
+      }
     } else {
       timerLabel.textContent = "Un nouveau booster arrive bientôt.";
+      if (packTimerLabel) {
+        packTimerLabel.textContent = "00:00";
+        packTimerLabel.classList.remove("is-full");
+      }
     }
     openButton.disabled = opening || boosterCount < 1 || (currentPack.length > 0 && revealedCount < currentPack.length);
     openButton.textContent = opening ? "Ouverture en cours…" : boosterCount < 1 ? "Réserve vide" :
@@ -51,6 +64,10 @@
     const minutes = Math.floor(safe / 60);
     const remainder = safe % 60;
     return minutes > 0 ? `${minutes} min ${String(remainder).padStart(2, "0")} s` : `${remainder} s`;
+  }
+  function formatClock(seconds) {
+    const safe = Math.max(0, Math.floor(seconds));
+    return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
   }
 
   async function loadStatus(showLoginMessage = false) {
